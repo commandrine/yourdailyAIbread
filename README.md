@@ -1,129 +1,375 @@
-Your Daily AI Bread
-Beyond reading. Towards understanding.
+# Your Daily AI Bread
 
-Your Daily AI Bread is a locally hosted, AI-assisted Bible study and interactive learning platform designed to help users explore Scripture, deepen their understanding and develop biblical knowledge at their own pace.
+**Beyond reading. Towards understanding.**
 
-It combines NVIDIA-hosted AI models with offline Bible quizzes, local learning progress and downloadable study notes. The application is designed for personal use on Ubuntu, with privacy-conscious credential management and HTTPS enabled by default.
+Your Daily AI Bread is a locally hosted, AI-assisted Bible study
+and interactive learning platform designed to help users explore
+Scripture, deepen their understanding and develop biblical
+knowledge at their own pace.
 
-Current release: v0.1.3 RC2 (port 3777) — working development prototype.
-Features
-AI-assisted Bible study
-- Ask questions about Scripture, biblical history and theological concepts.
-- Discover available NVIDIA NIM models dynamically and select a model for inference.
-- Configure output token limits and view response time and token usage.
-- Receive responses in British English, with instructions to distinguish biblical text, historical evidence and theological interpretation.
-- Export the question and answer as PDF, Word, Markdown or plain text, with optional model and response statistics.
-Interactive Bible quizzes
-- 30 curated questions across Beginner, Intermediate and Expert difficulty levels, with a Mixed option.
-- Quick (5), Standard (10), Extended (up to 20), Daily Challenge and Revision modes, subject to the available question pool.
-- Randomised question selection and answer order, with a consistent daily challenge for each difficulty.
-- Scripture references and explanations after each answer.
-- Local experience points (XP), accuracy, answer history and a basic achievement.
-- Offline quiz functionality without an NVIDIA API key.
-Architecture
-Component	Technology
-Application interface	Streamlit / Python
-AI inference	NVIDIA NIM via OpenAI-compatible SDK
-Learning progress	SQLite
-Credential storage	Session memory; optional OS Secret Service via Python keyring
-Local HTTPS	mkcert and Streamlit TLS
-Document exports	python-docx, ReportLab, Markdown and plain text
-Deployment	Standalone Bash installer and Python virtual environment
+The platform combines NVIDIA-hosted AI models with offline Bible
+quizzes, gamified learning, downloadable study notes and
+security-conscious application design.
 
+**Current release:** v0.1.3 RC2
 
-The application runs locally; AI questions are sent to NVIDIA for processing. Quiz attempts are stored locally in data/quiz.sqlite3. No local language model or full Scripture database is included in this release.
-Installation
-Requirements
-- Ubuntu desktop or Ubuntu VM with Bash, Python 3 and sudo access for package installation.
-- Internet access for installation and AI inference.
-- An NVIDIA API key for AI study (optional for offline quizzes).
-- A web browser; an SSH client if accessing a VM remotely.
-Set up the application
-Download setup-daily-ai-bread-v0.1.3-rc2-port3777.sh from this repository or its release assets, then run it as your normal user (not root):
+## Features
+
+### AI-assisted Bible study
+
+- Explore Scripture, biblical history and theological concepts.
+- Dynamic discovery and selection of NVIDIA NIM models.
+- Configurable output token limits.
+- Response time and token usage statistics.
+- British English responses.
+- Export questions and answers in PDF, Word, Markdown and plain
+  text formats.
+- Optional AI model and response metadata in exports.
+
+### Interactive Bible quizzes
+
+- Beginner, Intermediate, Expert and Mixed difficulty levels.
+- 30 curated Bible questions.
+- Quick, Standard and Extended quizzes.
+- Daily Challenge and Revision modes.
+- Randomised questions and answer positions.
+- Scripture references and answer explanations.
+- Experience points (XP), accuracy and learning history.
+- Offline functionality without an API key.
+
+### Security and privacy
+
+- HTTPS enabled by default.
+- Localhost-only network binding.
+- Session-only API key management by default.
+- Optional secure credential storage using OS Secret Service.
+- Masked API key entry.
+- API key clearing and removal controls.
+- Fixed official NVIDIA API endpoint with TLS verification.
+- Sanitised API error messages.
+- API credential redaction in study responses and exports.
+- Local storage of quiz progress.
+- Disabled Streamlit usage statistics.
+
+## Technology stack
+
+| Component | Technology |
+| --- | --- |
+| Application interface | Streamlit |
+| Programming language | Python |
+| AI inference | NVIDIA NIM |
+| API integration | OpenAI-compatible SDK |
+| Local database | SQLite |
+| Credential management | Python keyring / Secret Service |
+| HTTPS | mkcert / TLS |
+| Document exports | python-docx / ReportLab |
+| Deployment | Bash / Python virtual environment |
+
+## Installation
+
+### Requirements
+
+- Ubuntu desktop or Ubuntu virtual machine.
+- Internet connectivity for installation and AI inference.
+- Sudo access for system dependency installation.
+- NVIDIA API key for AI-assisted Bible study.
+- A modern web browser.
+
+An NVIDIA API key is not required for installation or offline
+Bible quizzes. Docker is not required.
+
+### Step 1: Download the installer
+
+Download the following standalone installation script from
+this repository:
+
+`setup-daily-ai-bread-v0.1.3-rc2.sh`
+
+### Step 2: Install
+
+Run the installer as a normal user:
+
+```bash
 cd ~/Downloads
-bash setup-daily-ai-bread-v0.1.3-rc2-port3777.sh
-The installer installs system dependencies, creates a Python virtual environment, deploys the application, provisions local TLS certificates and runs basic regression tests. No Docker or API key is required during installation.
+bash setup-daily-ai-bread-v0.1.3-rc2.sh
+```
+
+The installer handles:
+
+- System dependency installation.
+- Python virtual environment creation.
+- Application deployment.
+- Python dependency installation.
+- Local HTTPS certificate provisioning.
+- Basic automated regression tests.
+
+The application is installed in:
+
+```text
+~/projects/your-daily-ai-bread/
+```
+
+### Step 3: Launch
+
+```bash
 cd ~/projects/your-daily-ai-bread
 bash start.sh
-Open https://localhost:3777 in your browser.
-Configure AI access
-1. Obtain an API key from NVIDIA Build.
-2. Open AI Connection Settings, enter the key and select Test Connection.
-3. Select an available model and use Test selected model to verify inference access.
-4. Enter a Bible study question and select Explore Scripture.
-Keys are session-only by default. Optionally select Remember API key securely on this device if a compatible OS Secret Service is available. Model catalogue access does not guarantee inference access; provider limits and model availability may vary.
-HTTPS and VM access
-The application listens on 127.0.0.1 and uses HTTPS by default. The installer uses mkcert to create a local certificate for localhost and loopback addresses.
+```
 
-For an Ubuntu VM, establish an SSH tunnel from the computer running your browser:
+Open the application in your browser:
+
+https://localhost:3777
+
+### Step 4: Configure AI access
+
+1. Obtain an API key from [NVIDIA Build](https://build.nvidia.com/).
+2. Open AI Connection Settings.
+3. Enter your NVIDIA API key.
+4. Test the connection.
+5. Select an available AI model.
+6. Start exploring Scripture.
+
+API keys are retained in session memory by default. Optional
+secure persistence is available on supported systems.
+
+## HTTPS implementation
+
+The application uses mkcert to provision locally trusted TLS
+certificates and enables HTTPS by default.
+
+| Setting | Default |
+| --- | --- |
+| Protocol | HTTPS |
+| Listening address | 127.0.0.1 |
+| Listening port | 3777 |
+| Application URL | https://localhost:3777 |
+
+The application is not directly exposed to external network
+interfaces.
+
+### Accessing an Ubuntu VM
+
+If the application is installed inside a virtual machine,
+establish an SSH tunnel from the computer running your browser:
+
+```bash
 ssh -N -L 3777:127.0.0.1:3777 username@VM_IP
-Then open https://localhost:3777 on that computer.
+```
 
-If the browser does not trust the VM's local CA, copy only its public certificate:
+Access the application at:
+
+https://localhost:3777
+
+### Certificate trust for remote access
+
+If the browser does not trust the certificate authority
+generated inside the VM, copy its public CA certificate to
+the computer running the browser:
+
+```bash
 scp username@VM_IP:~/projects/your-daily-ai-bread/tls/browser-trust-ca.pem ~/Downloads/
-Compare the SHA-256 fingerprint with the original on the VM through a trusted channel before importing:
-openssl x509 -in ~/Downloads/browser-trust-ca.pem -noout -fingerprint -sha256
-On an Ubuntu browser host, the verified CA can be added to the system trust store:
-sudo cp ~/Downloads/browser-trust-ca.pem /usr/local/share/ca-certificates/daily-ai-bread-ca.crt
+```
+
+Verify the certificate fingerprint against the original
+certificate on the VM through a trusted channel:
+
+```bash
+openssl x509 -in ~/Downloads/browser-trust-ca.pem \
+  -noout -fingerprint -sha256
+```
+
+On an Ubuntu browser host, install the verified certificate:
+
+```bash
+sudo cp ~/Downloads/browser-trust-ca.pem \
+  /usr/local/share/ca-certificates/daily-ai-bread-ca.crt
+
 sudo update-ca-certificates
-Restart the browser; some browsers require a separate certificate import. Never copy the CA private key. Trusting a CA grants broad certificate-signing trust; only trust a CA you control and remove that trust when no longer required.
+```
 
-To renew or reprovision certificates, stop the application and run bash configure-tls.sh.
-Application management
-Run these commands from ~/projects/your-daily-ai-bread:
-Command	Purpose
-bash start.sh	Start the application in the foreground
-bash stop.sh	Stop the application and verify port release
-bash restart.sh	Stop and relaunch in the foreground
-bash status.sh	Check application status
-bash configure-tls.sh	Provision or renew TLS certificates
+Restart the browser. Some browsers may require a separate
+certificate import.
 
+Only trust a certificate authority that you control.
+Never transfer or disclose the CA private key.
 
-Check the listening port before or after shutdown:
+## Application management
+
+Run the following commands from the application directory:
+
+| Command | Function |
+| --- | --- |
+| `bash start.sh` | Start the application |
+| `bash stop.sh` | Gracefully stop the application |
+| `bash restart.sh` | Restart the application |
+| `bash status.sh` | Check application status |
+| `bash configure-tls.sh` | Provision or renew TLS certificates |
+
+The application includes port-conflict detection and
+port-release verification during shutdown.
+
+To manually verify the listening port:
+
+```bash
 ss -ltnp 'sport = :3777'
-No LISTEN entry means there is no TCP listener on that port. For VM deployments, check inside the VM; the SSH tunnel may still listen on the browser host.
-Custom port
-Stop the application and edit runtime.conf:
-PORT=3777
-Choose an available port from 1024 to 65535 and restart. Update the browser URL and SSH tunnel accordingly. The installer preserves an existing port configuration on upgrade. For local troubleshooting only, HTTP can be explicitly enabled with DAILY_AI_BREAD_HTTPS=0 bash start.sh.
-Upgrading
-Stop the existing application and run the new installer in place. Back up the learning database while the app is stopped if you wish to retain progress. Do not delete the project directory. Existing quiz data, runtime configuration and saved OS credentials are retained by the current installer. Legacy plaintext .env credentials require explicit migration or removal through the UI.
-Security and privacy
-- Localhost-only binding, HTTPS by default and disabled Streamlit usage statistics.
-- Masked API key entry; session-only storage by default and optional Secret Service storage where available.
-- Separate controls to clear the active key or remove a saved key.
-- Fixed official NVIDIA endpoint (https://integrate.api.nvidia.com/v1), TLS verification and no automatic redirects.
-- Sanitised connection errors and active-key redaction in study results and exports.
-- Study exports are generated in memory for download rather than automatically written to server files.
-- No plaintext API key is required or written by the installer. Legacy plaintext entries are removed only with user consent; removal is not secure disk erasure.
-This is a single-user development prototype, not a hardened public web service. HTTPS does not protect against a compromised host, and session memory is not guaranteed to be securely erased. Questions are processed by NVIDIA; avoid submitting sensitive personal information. Review exports before sharing.
+```
 
-Do not commit .env, .env.*, .venv/, tls/, data/, logs, runtime configuration or private keys to GitHub. The installer creates ignore rules for local runtime files, but review staged changes before publishing.
-Testing
-The installer runs basic automated checks. To repeat the regression tests:
+No LISTEN entry indicates that there is no TCP listener
+on port 3777.
+
+For VM deployments, perform this check inside the VM.
+The SSH tunnel may still occupy the port on the browser host.
+
+### Customising the listening port
+
+Stop the application and edit the runtime configuration:
+
+```bash
+nano ~/projects/your-daily-ai-bread/runtime.conf
+```
+
+The default configuration is:
+
+```ini
+PORT=3777
+```
+
+Change the port to an available port between 1024 and 65535,
+then restart the application.
+
+Update the browser URL and SSH tunnel accordingly.
+
+## Upgrading
+
+Stop the application before running a newer installer.
+
+```bash
+cd ~/projects/your-daily-ai-bread
+bash stop.sh
+```
+
+Run the new installer without deleting the existing
+application directory.
+
+The upgrade process is designed to preserve:
+
+- Quiz history and learning progress.
+- Experience points and achievements.
+- Runtime configuration.
+- Existing TLS certificates.
+- Securely stored API credentials.
+
+Back up the learning database while the application is stopped
+before performing an upgrade.
+
+## Data storage and privacy
+
+Quiz history and learning progress are stored locally in:
+
+```text
+data/quiz.sqlite3
+```
+
+AI-assisted study questions are sent to NVIDIA for processing.
+The platform does not perform AI inference locally.
+
+Study exports are generated locally for download rather than
+automatically saved to application server files.
+
+Users should avoid submitting sensitive personal information
+to external AI services and review exported content before
+sharing it.
+
+### Secure API key management
+
+The application supports two credential management modes:
+
+**Session-only mode (default)**
+
+API credentials are retained in application session memory
+and are not intentionally persisted to disk.
+
+**Secure persistence mode (optional)**
+
+API credentials are stored using a compatible operating
+system Secret Service through Python keyring.
+
+If secure credential storage is unavailable, users can
+continue using session-only mode.
+
+The installer does not require or write plaintext API keys.
+Legacy plaintext credentials require explicit migration
+or removal through the application interface.
+
+### Security considerations
+
+Your Daily AI Bread is a single-user development prototype,
+not a hardened public-facing web service.
+
+HTTPS and secure credential management reduce certain risks
+but do not protect against a compromised operating system.
+
+Session memory is not guaranteed to be securely erased.
+
+Do not commit API credentials, private TLS keys, local
+databases or sensitive runtime configuration to GitHub.
+
+## Testing
+
+The installer performs basic automated regression tests.
+
+To run the tests manually:
+
+```bash
 cd ~/projects/your-daily-ai-bread
 .venv/bin/python -m unittest test_release -v
-Manual acceptance testing should cover HTTPS trust, NVIDIA authentication and inference, credential clearing and persistence, all export formats, quiz randomisation and progress persistence, and graceful shutdown. The current build has been reported working on Ubuntu; this is not a comprehensive security audit or compatibility certification.
-Current limitations
-- AI responses are not yet grounded in a local Scripture database and may contain inaccurate references or interpretations. Verify them independently against Scripture.
-- The initial quiz bank contains 30 questions; longer quizzes are limited by the available pool.
-- PDF and Word exports preserve text but do not reproduce all Markdown styling; PDF font coverage is limited.
-- Secure credential persistence depends on an available OS Secret Service; headless systems may require session-only use.
-- Model availability, latency and usage limits depend on NVIDIA.
-Roadmap
-Planned milestone	Focus
-v0.1.4	Expanded curated question bank
-v0.1.5	Enhanced gamification and learning dashboard
-v0.2.0	Local searchable Bible database
-v0.3.0	Scripture-grounded AI responses using retrieval-augmented generation (RAG)
-v0.3.1	Scripture-grounded intelligent quizzes
-v0.4.0	Structured study and devotional programmes
-v0.5.0	Visual Bible exploration: timelines, maps and genealogies
-v0.6.0	Portable deployment and distribution
+```
 
+Manual acceptance testing should cover:
 
-These are proposed milestones, not committed release dates.
-Responsible use
-Your Daily AI Bread is intended to support, not replace, personal Scripture reading, prayer, thoughtful reflection or guidance from trusted Christian communities. Quiz scores measure biblical knowledge, not faith or spiritual maturity.
-Licence
-A project licence has not yet been specified. Refer to the repository's licence terms once published.
+- Installation and application startup.
+- HTTPS connectivity and certificate trust.
+- NVIDIA authentication and model inference.
+- Secure API key management.
+- Question and answer exports.
+- Quiz scoring and randomisation.
+- Learning progress persistence.
+- Graceful shutdown and port release.
+
+The current release has been tested on Ubuntu but has not
+undergone a comprehensive security audit.
+
+## Current limitations
+
+- AI responses are not yet grounded in a local Scripture
+  database.
+- AI-generated interpretations and references may be inaccurate
+  and should be independently verified.
+- The initial quiz bank contains 30 questions.
+- PDF and Word exports do not reproduce all Markdown formatting.
+- Secure credential persistence depends on operating system
+  support.
+- AI model availability, response time and usage limits
+  depend on NVIDIA.
+
+## Responsible use
+
+Your Daily AI Bread is intended to complement, not replace,
+personal Scripture reading, prayer, thoughtful reflection
+and guidance from trusted Christian communities.
+
+AI-generated responses should be independently verified
+against Scripture.
+
+Quiz scores measure biblical knowledge, not faith or
+spiritual maturity.
+
+## Licence
+
+A project licence has not yet been specified.
+
+---
+
+**Your Daily AI Bread**
+
+*Beyond reading. Towards understanding.*
