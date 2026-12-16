@@ -4,72 +4,80 @@
 
 Your Daily AI Bread is a locally hosted, AI-assisted Bible study and interactive learning application designed to help users explore Scripture, deepen their biblical understanding and test their knowledge.
 
-**Current release:** v0.1.3 RC4
+**Current release:** v0.1.3 RC8
 
 ## Key Features
 
-- **AI Bible Study** — Explore biblical passages, historical context and theological concepts using NVIDIA-powered AI.
-- **Bible Quiz** — Test your knowledge across Beginner, Intermediate and Expert difficulty levels.
-- **Interactive Learning** — Earn experience points, track progress, participate in daily challenges and revise previous questions.
+- **AI Bible Study** — Explore Scripture, historical context and theological concepts using NVIDIA-hosted AI models.
+- **Bible Quiz** — Test your biblical knowledge across Beginner, Intermediate and Expert difficulty levels.
+- **Interactive Learning** — Earn experience points, track progress and participate in daily challenges.
 - **Study Exports** — Export questions and answers in PDF, Word, Markdown and plain text formats.
-- **Model Selection** — Discover and select available NVIDIA AI models.
-- **Secure Credential Management** — Session-only API credentials by default, with optional secure persistent storage.
-- **Local Hosting** — Runs on your own computer or virtual machine with HTTPS enabled by default.
+- **Dynamic Model Discovery** — Access compatible NVIDIA-hosted AI models, including reasoning models such as Qwen.
+- **Adjustable Response Settings** — Configure token allowances, response presets and request timeouts directly from the Bible Study page.
+- **Incomplete Response Recovery** — Retry incomplete answers with a higher token allowance.
+- **Secure Credential Management** — Session-only credentials by default, with optional secure persistent storage.
+- **Local Hosting** — HTTPS enabled by default.
 
 ## Requirements
 
 - Ubuntu Linux
 - Internet connection for installation and AI functionality
-- Administrator privileges for installing system dependencies
+- Administrator privileges for installing dependencies
 - NVIDIA API key for AI-assisted Bible study
 
-Bible quizzes do not require an NVIDIA API key.
+Bible quizzes do not require an API key.
 
 ## Installation
 
-Download `setup-daily-ai-bread-v0.1.3-rc4.sh` from this repository and run:
+Download `setup-daily-ai-bread-v0.1.3-rc8.sh` from this repository and run:
 
 ```bash
-bash setup-daily-ai-bread-v0.1.3-rc4.sh
+bash setup-daily-ai-bread-v0.1.3-rc8.sh
 ```
 
-The standalone installer configures the required dependencies, Python virtual environment, application files and HTTPS certificates.
+The standalone installer configures the application, dependencies and HTTPS certificates.
 
-The default installation directory is:
+Upon successful installation, the application automatically starts and opens your browser when a local graphical desktop is available.
 
-```text
-~/projects/your-daily-ai-bread/
-```
+**Default installation directory:** `~/projects/your-daily-ai-bread/`
+
+**Application URL:** https://localhost:3777
 
 ## Getting Started
-
-Launch the application:
-
-```bash
-cd ~/projects/your-daily-ai-bread
-bash start.sh
-```
-
-The application starts in the background and automatically opens your browser when a graphical desktop is available.
-
-Alternatively, access it at:
-
-**https://localhost:3777**
 
 ### Configure NVIDIA AI
 
 1. Obtain an API key from [NVIDIA Build](https://build.nvidia.com/).
-2. Open **NVIDIA AI configuration** in the application.
+2. Open **NVIDIA AI Configuration**.
 3. Enter your API key and select **Apply API key**.
-4. Select **Refresh model catalogue**.
-5. Choose an available AI model and test the selected model.
-6. Start exploring Scripture.
+4. Refresh the model catalogue.
+5. Select and test an AI model.
+6. Navigate to **AI Bible Study**.
 
-To retain your API key across sessions, select **Remember API key securely on this device** before applying it.
+Contextual guidance is provided within the application.
+
+### Response Settings
+
+Adjust response settings directly from the AI Bible Study page.
+
+| Preset | Output token allowance |
+|---|---:|
+| Quick | 4,096 |
+| Standard (default) | 8,192 |
+| Deep | 16,384 |
+| Custom | Up to 32,768 |
+
+The default request timeout is 180 seconds.
+
+Reasoning models may require larger token allowances to produce complete answers. Actual limits depend on the selected model.
 
 ## Application Management
 
 Run the following commands from the installation directory:
+
+```bash
+cd ~/projects/your-daily-ai-bread
+```
 
 | Command | Purpose |
 |---|---|
@@ -79,7 +87,7 @@ Run the following commands from the installation directory:
 | `bash status.sh` | Check application status |
 | `bash start.sh --no-browser` | Start without opening a browser |
 
-### Access from a Remote Virtual Machine
+### Remote Virtual Machine Access
 
 Establish an SSH tunnel from your local computer:
 
@@ -87,24 +95,20 @@ Establish an SSH tunnel from your local computer:
 ssh -N -L 3777:127.0.0.1:3777 username@VM_IP
 ```
 
-Then open `https://localhost:3777` in your browser.
+Open https://localhost:3777 in your browser.
 
 Your browser may require the virtual machine's public certificate authority certificate to be trusted. Never transfer the private CA key.
 
 ## Security and Privacy
 
-Your Daily AI Bread adopts a secure-by-default approach:
-
-- HTTPS enabled by default.
-- Application access restricted to localhost by default.
-- API credentials retained in session memory unless explicitly saved.
-- Persistent credentials stored using the operating system's secure credential store.
+- HTTPS and localhost binding enabled by default.
+- Session-only API credential management by default.
+- Optional persistent credential storage using the operating system's secure credential store.
 - Previously saved credentials are never repopulated into the input field.
-- Secure credential storage and deletion verification.
 - No plaintext API key storage or insecure storage fallback.
-- Local storage of Bible quiz progress.
+- Bible quiz progress is stored locally.
 
-Although the application is locally hosted, AI-assisted Bible study questions are transmitted to NVIDIA for processing. Avoid submitting sensitive personal or confidential information.
+Although the application is locally hosted, AI-assisted Bible study questions are transmitted to NVIDIA for processing. Avoid submitting sensitive or confidential information.
 
 The application is intended for personal use and is not designed for direct exposure to the public internet.
 
@@ -116,7 +120,7 @@ Back up important local data before upgrading.
 
 ## Important Notes
 
-Your Daily AI Bread is a development prototype. AI-generated answers are not yet grounded in a local Scripture database and may contain inaccuracies, incorrect references or theological interpretations that differ across Christian traditions.
+Your Daily AI Bread is a development prototype. AI-generated answers are not yet grounded in a local Scripture database and may contain inaccuracies or differing theological interpretations.
 
 Always verify biblical references independently.
 
